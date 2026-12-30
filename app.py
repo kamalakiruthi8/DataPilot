@@ -105,9 +105,28 @@ if uploaded is None and sample is None:
                 "issues, build predictive models and export your results.")
     st.info("Upload a CSV or Excel dataset using the sidebar to begin, or pick a sample.")
     st.markdown("### Your workflow")
-    for column, label, value in zip(st.columns(4), ["01", "02", "03", "04"],
-                                    ["Profile & check", "Clean & understand", "Model & predict", "Report"]):
-        column.metric(label, value)
+    steps = [
+        ("01", "Profile & check", "Look at your columns and find missing values and duplicates."),
+        ("02", "Clean & understand", "Fix selected issues and see what the dataset is about."),
+        ("03", "Model & predict", "Train models, compare them and make predictions."),
+        ("04", "Report", "Download your results as PDF, Excel, CSV or TXT."),
+    ]
+    cards = "".join(
+        f'<div class="step" tabindex="0"><div>{number}</div><div class="step-name">{name}</div>'
+        f'<div class="step-tip"><b>{name}</b><br>{text}</div></div>'
+        for number, name, text in steps)
+    st.markdown("""<style>
+.flow {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1rem;}
+.step {position:relative;background:white;border:1px solid #dfe9e7;border-radius:1rem;padding:1.2rem 1.4rem;}
+.step-name {font-size:2.25rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.step-tip {display:none;position:absolute;top:calc(100% + 8px);left:0;width:max(100%,230px);z-index:100;
+ background:#18383b;color:white;border-radius:.6rem;padding:.8rem 1rem;box-shadow:0 6px 18px #0003;}
+.step:last-child .step-tip {left:auto;right:0;}
+.step:hover .step-tip, .step:focus .step-tip {display:block;}
+@media (max-width:900px) {.flow {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .step:nth-child(even) .step-tip {left:auto;right:0;}}
+</style>""", unsafe_allow_html=True)
+    st.markdown(f'<div class="flow">{cards}</div>', unsafe_allow_html=True)
     st.markdown("DataPilot adapts to the columns in your uploaded dataset. It does not require fixed column names.")
     st.stop()
 
